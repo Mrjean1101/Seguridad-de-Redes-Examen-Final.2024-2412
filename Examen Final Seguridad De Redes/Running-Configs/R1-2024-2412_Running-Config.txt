@@ -1,0 +1,200 @@
+R1-2024-2412#show running-config
+Building configuration...
+
+Current configuration : 2227 bytes
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname R1-2024-2412
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!         
+!         
+multilink bundle-name authenticated
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+!         
+interface FastEthernet0/0
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface FastEthernet1/0
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet2/0
+ description ENLACE-LAN-SW1
+ ip address 10.24.12.1 255.255.255.0
+ duplex full
+!         
+interface Ethernet2/1
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet2/2
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet2/3
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet3/0
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet3/1
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet3/2
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet3/3
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet3/4
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet3/5
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet3/6
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Ethernet3/7
+ no ip address
+ shutdown 
+ duplex full
+!         
+interface Serial4/0
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial4/1
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial4/2
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial4/3
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial5/0
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial5/1
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial5/2
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial5/3
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial5/4
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial5/5
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial5/6
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+interface Serial5/7
+ no ip address
+ shutdown 
+ serial restart-delay 0
+!         
+ip forward-protocol nd
+!         
+!         
+no ip http server
+no ip http secure-server
+!         
+!         
+!         
+!         
+control-plane
+!         
+!         
+line con 0
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login    
+!         
+!         
+end       
