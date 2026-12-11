@@ -3,7 +3,7 @@
 * **Estudiante:** Jean Heriberto Alvarez Sierra
 * **Matrícula:** 2024-2412
 * **Asignatura:** Seguridad de Redes (ITLA)
-* **Video Demostrativo:** https://youtu.be/H9ouairQNfY
+* **Video Demostrativo:** [Ver demostración en vivo en YouTube](https://youtu.be/H9ouairQNfY)
 
 ---
 
@@ -77,45 +77,55 @@ El protocolo **HTTP** transmite las cabeceras y el cuerpo de las peticiones en t
 ### Etapa 1: Estado Inicial (Antes del Ataque)
 
 **Topología e Identidad del Laboratorio**
-![Topología en PNETLab](IMG/01_topologia.png)
+
+![Topología en PNETLab](Examen%20Final%20Seguridad%20De%20Redes/IMG/01_topologia.png)
 
 **Conectividad Base Verificada (`10.24.12.0/24`)**
-![Pruebas de Conectividad Base](IMG/02_conectividad_base.png)
+
+![Pruebas de Conectividad Base](Examen%20Final%20Seguridad%20De%20Redes/IMG/02_conectividad_base.png)
 
 **Sesión Legítima en HTTP sin Banderas de Seguridad (`HttpOnly: false`, `Secure: false`)**
-![Login HTTP Víctima](IMG/03_login_http_victima.png)
+
+![Login HTTP Víctima](Examen%20Final%20Seguridad%20De%20Redes/IMG/03_login_http_victima.png)
 
 ---
 
 ### Etapa 2: Ejecución del Ataque (Session Hijacking)
 
 **Interceptación de la Cookie `PHPSESSID` en Texto Plano con Wireshark**
-![Captura Wireshark Cookie HTTP](IMG/04_wireshark_cookie_http.png)
+
+![Captura Wireshark Cookie HTTP](Examen%20Final%20Seguridad%20De%20Redes/IMG/04_wireshark_cookie_http.png)
 
 **Acceso No Autorizado desde Kali Linux Reutilizando la Cookie Robada**
-![Session Hijacking en Kali Linux](IMG/05_session_hijacking_kali.png)
+
+![Session Hijacking en Kali Linux](Examen%20Final%20Seguridad%20De%20Redes/IMG/05_session_hijacking_kali.png)
 
 ---
 
 ### Etapa 3: Mitigación y Comprobación (Después)
 
 **Verificación de Bloqueo del Puerto 80 (HTTP) y Disponibilidad del Puerto 443 (HTTPS)**
-![Bloqueo HTTP y Puerto 443](IMG/06_bloqueo_http_puerto_443.png)
+
+![Bloqueo HTTP y Puerto 443](Examen%20Final%20Seguridad%20De%20Redes/IMG/06_bloqueo_http_puerto_443.png)
 
 **Sesión Protegida sobre HTTPS con Atributos `HttpOnly: true` y `Secure: true`**
-![Cookie con Secure y HttpOnly](IMG/07_cookie_secure_httponly.png)
+
+![Cookie con Secure y HttpOnly](Examen%20Final%20Seguridad%20De%20Redes/IMG/07_cookie_secure_httponly.png)
 
 **Tráfico Cifrado bajo TLS 1.3 en Wireshark (Cookie Oculta en el Puerto Espejo)**
-![Tráfico Cifrado TLS en Wireshark](IMG/08_wireshark_trafico_tls.jpg)
+
+![Tráfico Cifrado TLS en Wireshark](Examen%20Final%20Seguridad%20De%20Redes/IMG/08_wireshark_trafico_tls.png)
 
 **Reutilización de Sesión Bloqueada en Kali Linux**
-![Ataque Bloqueado en Kali Linux](IMG/09_ataque_bloqueado_kali.png)
+
+![Ataque Bloqueado en Kali Linux](Examen%20Final%20Seguridad%20De%20Redes/IMG/09_ataque_bloqueado_kali.png)
 
 ---
 
 ## 6. Estructura del Repositorio
 
-* `IMG/`: Capturas de pantalla del antes, el ataque y la mitigación.
-* `Running-Configs/`: Archivos de configuración exportados de `R1-2024-2412` y `SW1-2024-2412`.
-* `Scripts/`: Código fuente de la aplicación web PHP (`config.php`, `index.php`, `panel.php`, `logout.php`), configuración de *port mirroring* en PNETLab (`port-mirror-pnetlab.sh`) y scripts de endurecimiento (`modo-vulnerable.sh`, `modo-seguro.sh`).
+* `Examen Final Seguridad De Redes/IMG/`: Capturas de pantalla del antes, el ataque y la mitigación.
+* `Examen Final Seguridad De Redes/Running-Configs/`: Archivos de configuración exportados de `R1-2024-2412` y `SW1-2024-2412`.
+* `Examen Final Seguridad De Redes/Scripts/`: Código fuente de la aplicación web PHP (`config.php`, `index.php`, `panel.php`, `logout.php`), configuración de *port mirroring* en PNETLab (`port-mirror-pnetlab.sh`) y scripts de endurecimiento (`modo-vulnerable.sh`, `modo-seguro.sh`).
 * `README.md`: Documentación técnica del proyecto.
+
